@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  resume-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./resumes:/app/resumes
+      - ./extraction_cache:/app/extraction_cache
+    environment:
+      - PYTHONUNBUFFERED=1
+      - OPENROUTER_API_KEY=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
+    restart: unless-stopped
+    container_name: resume-shortlisting-api
